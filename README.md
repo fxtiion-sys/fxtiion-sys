@@ -41,27 +41,31 @@ fun fact:  my flask app runs on port 5001 because macOS airplay stole 5000 😤
     </td>
     <td width="33%" valign="top">
       <h4>🔁 webhook-relay</h4>
-      <sub><i>🛠️ in progress · 3 of 13 milestones</i></sub>
+      <sub><i>🌷 v0.3 released · deployment in progress</i></sub>
       <p>a webhook delivery service — events in, signed requests out, retries when things go wrong 💌</p>
       <ul>
-        <li>✅ Spring Boot base + CI with GitHub Actions</li>
-        <li>✅ PostgreSQL 17 in Docker Compose</li>
-        <li>✅ Flyway schema: endpoints, events, deliveries, attempts</li>
-        <li>🔜 workers with <code>SKIP LOCKED</code> + leases</li>
-        <li>🔜 backoff retries, replay, HMAC signing, metrics</li>
+        <li>✅ PostgreSQL job queue with <code>SKIP LOCKED</code> + leases, so many workers share safely</li>
+        <li>✅ backoff retries, dead-letter state & manual replay</li>
+        <li>✅ HMAC-SHA256 signing, idempotency keys, per-endpoint rate limits</li>
+        <li>✅ Prometheus metrics + k6 load tests (multiple workers cut p95 latency by 96.7%, local test)</li>
+        <li>✅ tested worker crashes & receiver outages — no lost deliveries</li>
+        <li>✅ operations console + Swagger / OpenAPI docs</li>
+        <li>✅ 151 automated tests with Testcontainers & WireMock</li>
+        <li>🔜 public deployment with Docker + HTTPS</li>
       </ul>
-      <p><code>Java 21</code> <code>Spring Boot</code> <code>PostgreSQL</code> <code>Flyway</code> <code>Docker</code></p>
+      <p><code>Java 21</code> <code>Spring Boot</code> <code>PostgreSQL</code> <code>Flyway</code> <code>Docker</code> <code>Prometheus</code></p>
       <a href="https://github.com/fxtiion-sys/webhook-relay">→ peek at the repo</a>
     </td>
     <td width="33%" valign="top">
       <h4>🚗 campus carpool</h4>
-      <sub><i>👯‍♀️ team project · WiTS Ada Mentorship</i></sub>
+      <sub><i>🏆 1st place · team project · WiTS Ada Mentorship</i></sub>
       <p>ride-sharing between cities for verified university students — cheaper than the coach bus, safer than strangers 🚙</p>
       <ul>
         <li>set up the Flask + React project skeleton</li>
         <li>designed the PostgreSQL models, first migration & ERD</li>
         <li>built the auth API — sign up, email verification, login/logout with session cookies</li>
         <li>university-email-only sign up, 24h verify links, one shared error format</li>
+        <li>built ride search + request a seat / cancel a request (API & pages)</li>
         <li>built the shared frontend base, auth pages, Explore & Ride details screens</li>
         <li>wrote the API spec & docs structure</li>
       </ul>
